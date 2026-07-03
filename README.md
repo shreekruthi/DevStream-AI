@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DevStream AI
 
 **A real-time collaborative code IDE with an asynchronous AI reviewer and a sandboxed execution engine.**
@@ -143,3 +144,6 @@ hardened multi-tenant deployment would add gVisor or Firecracker microVMs.
 
 _Built as a systems-focused portfolio project. See `PHASE1`–`PHASE5` READMEs for
 the phased build notes and per-layer interview talking points._
+=======
+# DevStream-AI
+>>>>>>> d92251f292382e735e9962881e5eafc89fb2ee2b
