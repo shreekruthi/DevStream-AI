@@ -1,0 +1,73 @@
+# Render Blueprint — deploys the web server, both workers, and Redis together.
+# Put this at the repo root (or in /server) and use Render's "Blueprint" flow.
+#
+# You still create the MongoDB separately on MongoDB Atlas and paste its URI
+# into MONGO_URI below (Render's env group), plus a JWT_SECRET and optional
+# AI_API_KEY.
+#
+# IMPORTANT: Render's standard runtimes do not give containers a Docker
+# daemon, so the exec worker will run in MOCK mode there. Real sandboxed
+# execution is best shown in your local demo / screen recording. The rest of
+# the app (collab, AI review) works fully in the cloud.
+
+services:
+  - type: web
+    name: devstream-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false        # set to your Vercel URL
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: REDIS_HOST
+        fromService: { name: devstream-redis, type: keyvalue, property: host }
+      - key: REDIS_PORT
+        fromService: { name: devstream-redis, type: keyvalue, property: port }
+
+  - type: worker
+    name: devstream-review-worker
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm run worker
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: REDIS_HOST
+        fromService: { name: devstream-redis, type: keyvalue, property: host }
+      - key: REDIS_PORT
+        fromService: { name: devstream-redis, type: keyvalue, property: port }
+
+  - type: worker
+    name: devstream-exec-worker
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm run exec-worker
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REDIS_HOST
+        fromService: { name: devstream-redis, type: keyvalue, property: host }
+      - key: REDIS_PORT
+        fromService: { name: devstream-redis, type: keyvalue, property: port }
+
+  - type: keyvalue
+    name: devstream-redis
+    plan: free
+    ipAllowList: []        # only internal services connect

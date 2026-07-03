@@ -1,0 +1,184 @@
+/* ============================================================
+   DevStream AI — design system
+   Direction: "terminal blueprint". Deep ink-navy ground (not pure
+   black), a warm amber "signal" accent reserved for LIVE / running
+   states (like a process indicator lighting up), cool slate for
+   structure. Monospace-forward, technical, calm.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ground + surfaces */
+  --ink-900: #0b1220;   /* app background */
+  --ink-800: #111a2e;   /* panels */
+  --ink-700: #182541;   /* raised surfaces */
+  --ink-600: #22314f;   /* borders on dark */
+  --line: #26324d;      /* hairlines */
+
+  /* text */
+  --text-hi: #e8eefc;   /* primary */
+  --text-mid: #9fb0d0;  /* secondary */
+  --text-lo: #64769b;   /* muted / captions */
+
+  /* signal amber — reserved for live/running/active */
+  --signal: #ffb340;
+  --signal-dim: #c98a2e;
+  --signal-glow: rgba(255, 179, 64, 0.18);
+
+  /* cool accent for interactive/links */
+  --cool: #5cc8ff;
+
+  /* semantic */
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --sev-high: #f87171;
+  --sev-medium: #fbbf24;
+  --sev-low: #60a5fa;
+  --sev-info: #94a3b8;
+
+  --radius: 8px;
+  --radius-sm: 5px;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--ink-900);
+  color: var(--text-hi);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle blueprint grid on the app ground */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { color: var(--cool); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input, textarea, select {
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-700);
+  color: var(--text-hi);
+  border: 1px solid var(--ink-600);
+  font-weight: 500;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+.btn:hover { background: var(--ink-600); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-signal {
+  background: var(--signal);
+  color: #201400;
+  border-color: var(--signal);
+  font-weight: 600;
+}
+.btn-signal:hover { background: #ffc264; }
+
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text-mid); }
+.btn-ghost:hover { background: var(--ink-700); color: var(--text-hi); }
+
+/* ---- form fields ---- */
+.field {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--ink-900);
+  border: 1px solid var(--ink-600);
+  border-radius: var(--radius-sm);
+  color: var(--text-hi);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field:focus { border-color: var(--cool); }
+.field::placeholder { color: var(--text-lo); }
+
+label.field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+/* ---- eyebrow / labels ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+}
+
+/* ---- live pulse indicator ---- */
+.pulse {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 0 var(--signal-glow);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 var(--signal-glow); }
+  70% { box-shadow: 0 0 0 8px rgba(255,179,64,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,179,64,0); }
+}
+
+/* ---- cards ---- */
+.card {
+  background: var(--ink-800);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  position: relative;
+  z-index: 1;
+}
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-900); }
+::-webkit-scrollbar-thumb { background: var(--ink-600); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #2d3d61; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

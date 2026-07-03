@@ -1,0 +1,32 @@
+{
+  "name": "devstream-ai-server",
+  "version": "1.0.0",
+  "description": "Backend for DevStream AI - real-time collaborative code workspace with async AI review",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "worker": "node src/workers/reviewWorker.js",
+    "worker:dev": "nodemon src/workers/reviewWorker.js",
+    "exec-worker": "node src/workers/execWorker.js",
+    "exec-worker:dev": "nodemon src/workers/execWorker.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bullmq": "^5.13.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.6.0",
+    "socket.io": "^4.7.5",
+    "yjs": "^13.6.18",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

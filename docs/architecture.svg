@@ -1,0 +1,103 @@
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <style>
+      .box { fill: #111a2e; stroke: #26324d; stroke-width: 1.5; rx: 8; }
+      .accent { stroke: #ffb340; }
+      .title { fill: #e8eefc; font-size: 14px; font-weight: 700; }
+      .sub { fill: #9fb0d0; font-size: 11px; }
+      .tag { fill: #64769b; font-size: 10px; font-family: 'JetBrains Mono',monospace; }
+      .lbl { fill: #ffb340; font-size: 10px; font-family: 'JetBrains Mono',monospace; }
+      .flow { stroke: #5cc8ff; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .flow-amber { stroke: #ffb340; stroke-width: 1.5; fill: none; marker-end: url(#arrowA); stroke-dasharray: 4 3; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#5cc8ff" stroke-width="1.5"/></marker>
+    <marker id="arrowA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#ffb340" stroke-width="1.5"/></marker>
+  </defs>
+
+  <rect width="900" height="560" fill="#0b1220"/>
+  <text x="30" y="34" class="title" font-size="17">DevStream AI — System Architecture</text>
+  <text x="30" y="52" class="tag">real-time collaborative IDE · async AI review · sandboxed execution</text>
+
+  <!-- CLIENT -->
+  <rect x="30" y="80" width="200" height="120" class="box" rx="8"/>
+  <text x="45" y="104" class="title">React SPA</text>
+  <text x="45" y="124" class="sub">Monaco editor + Yjs</text>
+  <text x="45" y="142" class="sub">Socket.io client</text>
+  <text x="45" y="160" class="sub">Review + Run panels</text>
+  <text x="45" y="186" class="tag">Vite · deployed on Vercel</text>
+
+  <!-- WEB SERVER -->
+  <rect x="350" y="80" width="220" height="120" class="box accent" rx="8"/>
+  <text x="365" y="104" class="title">Web Server</text>
+  <text x="365" y="124" class="sub">Express REST API</text>
+  <text x="365" y="142" class="sub">Socket.io (auth'd WS)</text>
+  <text x="365" y="160" class="sub">Yjs doc sync + presence</text>
+  <text x="365" y="186" class="tag">Node · deployed on Render</text>
+
+  <!-- REDIS -->
+  <rect x="350" y="250" width="220" height="86" class="box" rx="8"/>
+  <text x="365" y="274" class="title">Redis</text>
+  <text x="365" y="294" class="sub">BullMQ job queues</text>
+  <text x="365" y="312" class="sub">pub/sub event bridge</text>
+
+  <!-- WORKERS -->
+  <rect x="660" y="230" width="210" height="60" class="box accent" rx="8"/>
+  <text x="675" y="254" class="title" font-size="13">Review Worker</text>
+  <text x="675" y="272" class="sub">calls LLM · flags issues</text>
+
+  <rect x="660" y="306" width="210" height="60" class="box accent" rx="8"/>
+  <text x="675" y="330" class="title" font-size="13">Exec Worker</text>
+  <text x="675" y="348" class="sub">Docker sandbox · isolated</text>
+
+  <!-- MONGO -->
+  <rect x="350" y="400" width="220" height="86" class="box" rx="8"/>
+  <text x="365" y="424" class="title">MongoDB</text>
+  <text x="365" y="444" class="sub">users · workspaces · files</text>
+  <text x="365" y="462" class="sub">reviews · executions</text>
+  <text x="588" y="444" class="tag">Atlas</text>
+
+  <!-- LLM -->
+  <rect x="660" y="140" width="210" height="56" class="box" rx="8"/>
+  <text x="675" y="164" class="title" font-size="13">LLM API</text>
+  <text x="675" y="182" class="sub">or mock mode (no key)</text>
+
+  <!-- FLOWS -->
+  <!-- client <-> server -->
+  <path class="flow" d="M230,120 L348,120"/>
+  <text x="248" y="112" class="lbl">REST + WS</text>
+  <path class="flow" d="M348,150 L232,150"/>
+
+  <!-- server -> redis enqueue -->
+  <path class="flow" d="M460,200 L460,248"/>
+  <text x="468" y="228" class="lbl">enqueue</text>
+
+  <!-- redis -> workers -->
+  <path class="flow" d="M570,285 L658,262"/>
+  <path class="flow" d="M570,300 L658,330"/>
+
+  <!-- review worker -> llm -->
+  <path class="flow" d="M765,230 L765,198"/>
+
+  <!-- workers -> redis publish (amber) -->
+  <path class="flow-amber" d="M658,250 L572,262"/>
+  <text x="590" y="240" class="lbl">result</text>
+
+  <!-- redis -> server (relay) amber -->
+  <path class="flow-amber" d="M448,250 L448,202"/>
+  <text x="398" y="228" class="lbl">relay</text>
+
+  <!-- server -> mongo -->
+  <path class="flow" d="M470,200 L470,398" transform="translate(30,0)"/>
+  <text x="508" y="360" class="lbl">persist</text>
+
+  <!-- workers -> mongo -->
+  <path class="flow" d="M700,366 Q640,470 572,455"/>
+
+  <!-- legend -->
+  <rect x="30" y="470" width="280" height="70" fill="#0e1626" stroke="#26324d" rx="6"/>
+  <line x1="45" y1="492" x2="75" y2="492" class="flow"/>
+  <text x="82" y="496" class="sub">request / read path</text>
+  <line x1="45" y1="514" x2="75" y2="514" class="flow-amber"/>
+  <text x="82" y="518" class="sub">async result pushed back over socket</text>
+  <text x="45" y="536" class="tag">amber = the decoupled pipeline (never blocks the server)</text>
+</svg>
