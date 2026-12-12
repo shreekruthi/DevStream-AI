@@ -11,7 +11,7 @@
     "worker:dev": "nodemon src/workers/reviewWorker.js",
     "exec-worker": "node src/workers/execWorker.js",
     "exec-worker:dev": "nodemon src/workers/execWorker.js",
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
