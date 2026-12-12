@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # DevStream AI
 
 **A real-time collaborative code IDE with an asynchronous AI reviewer and a sandboxed execution engine.**
@@ -12,7 +11,6 @@ all in one workspace, all over a single authenticated WebSocket.
   <img src="docs/architecture.svg" alt="DevStream AI architecture" width="820">
 </p>
 
-> **Live demo:** _add your Vercel URL here_ · **Walkthrough video:** _add your screen recording here_
 
 ---
 
@@ -23,8 +21,7 @@ DevStream AI was built to demonstrate the hard parts on purpose:
 
 - **Async work that must not block the server** — AI review and code execution
   each take seconds, so they're pushed onto a **Redis/BullMQ queue** and handled
-  by **separate worker processes**; results return over WebSockets. The web
-  server's event loop is never blocked.
+  by **separate worker processes**; results return over WebSockets. The slow jobs run outside the web server process.
 - **Real-time collaboration** — a **CRDT** (Yjs) merges concurrent edits with no
   central lock and no lost keystrokes.
 - **Running untrusted code safely** — a locked-down **Docker sandbox** (no
@@ -85,7 +82,7 @@ devstream-ai/
 
 ## Running locally
 
-**Prerequisites:** Node 18+, Docker Desktop, and either local MongoDB or a free
+**Prerequisites:** Node 22 LTS, Docker Desktop, and either local MongoDB or a free
 MongoDB Atlas cluster.
 
 ```bash
@@ -144,6 +141,6 @@ hardened multi-tenant deployment would add gVisor or Firecracker microVMs.
 
 _Built as a systems-focused portfolio project. See `PHASE1`–`PHASE5` READMEs for
 the phased build notes and per-layer interview talking points._
-=======
-# DevStream-AI
->>>>>>> d92251f292382e735e9962881e5eafc89fb2ee2b
+## Automated checks
+
+Run `npm test` in `server/` for dependency-free unit tests. Run `npm ci && npm run build` in `client/` to verify the frontend build. The collaboration and sandbox scripts require their respective local services and are separate from the unit tests.
