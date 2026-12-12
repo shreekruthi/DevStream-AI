@@ -8,12 +8,15 @@ permissions:
   contents: read
 jobs:
   verify:
+    strategy:
+      matrix:
+        node: ['20', '22']
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node }}
       - name: Backend unit tests
         working-directory: server
         run: npm test

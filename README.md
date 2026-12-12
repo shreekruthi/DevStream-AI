@@ -144,3 +144,15 @@ the phased build notes and per-layer interview talking points._
 ## Automated checks
 
 Run `npm test` in `server/` for dependency-free unit tests. Run `npm ci && npm run build` in `client/` to verify the frontend build. The collaboration and sandbox scripts require their respective local services and are separate from the unit tests.
+
+## Error and execution-output regression coverage
+
+The backend unit suite verifies synchronous exceptions and rejected promises both
+reach Express error middleware. Execution output is capped while each stream is
+read: stdout and stderr each retain at most 64 KiB plus a truncation marker,
+instead of buffering all output until the container exits. This bounds retained
+output in the worker; it does not replace container resource limits.
+
+Run `cd server && npm test`. These unit tests require no database, Redis, Docker
+or API keys. CI also builds the frontend on Node 20 and 22; real Docker execution
+and live collaboration still require the services described above.

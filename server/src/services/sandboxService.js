@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { LANGUAGES } from '../models/Execution.js';
 import { logger } from '../utils/logger.js';
+import { createOutputCollector } from '../utils/outputCollector.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -84,11 +85,6 @@ function buildDockerArgs({ image, cmd, hostDir }) {
   ];
 }
 
-function truncate(buf) {
-  if (buf.length <= LIMITS.maxOutputBytes) return buf.toString('utf8');
-  return buf.subarray(0, LIMITS.maxOutputBytes).toString('utf8') + '\n...[output truncated]';
-}
-
 /**
  * Run code in a real Docker container. Returns a structured result.
  */
@@ -108,8 +104,8 @@ async function runInDocker({ code, language }) {
 
     const result = await new Promise((resolve) => {
       const child = spawn('docker', args);
-      const stdoutChunks = [];
-      const stderrChunks = [];
+      const stdout = createOutputCollector(LIMITS.maxOutputBytes);
+      const stderr = createOutputCollector(LIMITS.maxOutputBytes);
       let killedByTimeout = false;
 
       // 3. Host-side hard timeout: kill the whole container.
@@ -118,14 +114,14 @@ async function runInDocker({ code, language }) {
         child.kill('SIGKILL');
       }, LIMITS.timeoutMs);
 
-      child.stdout.on('data', (d) => stdoutChunks.push(d));
-      child.stderr.on('data', (d) => stderrChunks.push(d));
+      child.stdout.on('data', (d) => stdout.write(d));
+      child.stderr.on('data', (d) => stderr.write(d));
 
       child.on('close', (exitCode) => {
         clearTimeout(timer);
         resolve({
-          stdout: truncate(Buffer.concat(stdoutChunks)),
-          stderr: truncate(Buffer.concat(stderrChunks)),
+          stdout: stdout.text(),
+          stderr: stderr.text(),
           exitCode: killedByTimeout ? null : exitCode,
           timedOut: killedByTimeout,
         });
