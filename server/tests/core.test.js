@@ -40,3 +40,15 @@ test('review prompt includes code and handles missing language', () => {
   assert.ok(buildUserPrompt({code, language: 'javascript'}).includes(code));
   assert.ok(buildUserPrompt({code}).includes('Language: unknown'));
 });
+
+
+test('asyncHandler forwards synchronous exceptions', async () => {
+  const error = new Error('synchronous failure');
+  const errors = [];
+  await asyncHandler(() => { throw error; })({}, {}, e => errors.push(e));
+  assert.deepEqual(errors, [error]);
+});
+
+test('asyncHandler accepts synchronous return values', async () => {
+  assert.equal(await asyncHandler(() => 42)({}, {}, () => assert.fail('unexpected error')), 42);
+});
